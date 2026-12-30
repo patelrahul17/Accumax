@@ -1,0 +1,1 @@
+{"version":3,"file":"approvals.js","sourceRoot":"","sources":["../../../lib/ledger/approvals.ts"],"names":[],"mappings":";;AAUA,sDAIC;AAOD,gDAEC;AAbD,SAAgB,qBAAqB,CACnC,gBAAyB;IAEzB,OAAO,gBAAgB,CAAC,CAAC,CAAC,SAAS,CAAC,CAAC,CAAC,cAAc,CAAC;AACvD,CAAC;AAOD,SAAgB,kBAAkB,CAAC,gBAAyB;IAC1D,OAAO,CAAC,gBAAgB,CAAC;AAC3B,CAAC"}

@@ -1,0 +1,22 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const requirePermission_1 = require("../middleware/requirePermission");
+const dimensionReportController_1 = require("../controllers/dimensionReportController");
+const router = (0, express_1.Router)();
+router.use(authMiddleware_1.protect);
+router.get('/cost-centers', (0, requirePermission_1.requirePermission)('accounting', 'view'), dimensionReportController_1.listCostCenters);
+router.post('/cost-centers', (0, requirePermission_1.requirePermission)('accounting', 'create'), dimensionReportController_1.createCostCenter);
+router.put('/cost-centers/:id', (0, requirePermission_1.requirePermission)('accounting', 'edit'), dimensionReportController_1.updateCostCenter);
+router.delete('/cost-centers/:id', (0, requirePermission_1.requirePermission)('accounting', 'delete'), dimensionReportController_1.deleteCostCenter);
+router.get('/projects', (0, requirePermission_1.requirePermission)('accounting', 'view'), dimensionReportController_1.listProjects);
+router.get('/projects/:id', (0, requirePermission_1.requirePermission)('accounting', 'view'), dimensionReportController_1.getProject);
+router.post('/projects', (0, requirePermission_1.requirePermission)('accounting', 'create'), dimensionReportController_1.createProject);
+router.put('/projects/:id', (0, requirePermission_1.requirePermission)('accounting', 'edit'), dimensionReportController_1.updateProject);
+router.delete('/projects/:id', (0, requirePermission_1.requirePermission)('accounting', 'delete'), dimensionReportController_1.deleteProject);
+router.get('/reports/pnl-by-cost-center', (0, requirePermission_1.requirePermission)('accounting-reports', 'view'), dimensionReportController_1.pnlByCostCenter);
+router.get('/reports/pnl-by-project', (0, requirePermission_1.requirePermission)('accounting-reports', 'view'), dimensionReportController_1.pnlByProject);
+exports.default = router;
+module.exports = router;
+//# sourceMappingURL=dimensionRoutes.js.map

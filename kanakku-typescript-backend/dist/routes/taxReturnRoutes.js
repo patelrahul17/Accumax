@@ -1,0 +1,25 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const requirePermission_1 = require("../middleware/requirePermission");
+const taxReturnController_1 = require("../controllers/taxReturnController");
+const router = (0, express_1.Router)();
+router.use(authMiddleware_1.protect);
+const view = (0, requirePermission_1.requirePermission)('accounting-reports', 'view');
+router.get('/tax-returns/uk-vat', view, taxReturnController_1.ukVatReturn);
+router.get('/tax-returns/uk-vat.csv', view, taxReturnController_1.ukVatReturn);
+router.get('/tax-returns/au-bas', view, taxReturnController_1.auBasReturn);
+router.get('/tax-returns/au-bas.csv', view, taxReturnController_1.auBasReturn);
+router.get('/tax-returns/nz-gst', view, taxReturnController_1.nzGstReturn);
+router.get('/tax-returns/nz-gst.csv', view, taxReturnController_1.nzGstReturn);
+router.get('/tax-returns/eu-vat', view, taxReturnController_1.euVatReturn);
+router.get('/tax-returns/eu-vat.csv', view, taxReturnController_1.euVatReturn);
+router.get('/tax-returns/eu-ec-sales-list', view, taxReturnController_1.euEcSalesList);
+router.get('/tax-returns/eu-ec-sales-list.csv', view, taxReturnController_1.euEcSalesList);
+router.get('/tax-returns/eu-oss/threshold', view, taxReturnController_1.euOssThreshold);
+router.get('/tax-returns/eu-oss', view, taxReturnController_1.euOssReturn);
+router.get('/tax-returns/eu-oss.csv', view, taxReturnController_1.euOssReturn);
+exports.default = router;
+module.exports = router;
+//# sourceMappingURL=taxReturnRoutes.js.map
